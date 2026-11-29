@@ -1,0 +1,231 @@
+<form id="contact-form" novalidate>
+  <fieldset>
+    <legend>Your details</legend>
+
+    <label>
+      <span class="label-text">Your name <span class="required">*</span></span>
+      <input name="name" type="text" required maxlength="120" placeholder="e.g. Priya Sharma" />
+      <span class="field-hint">We’ll use this to address you in our reply.</span>
+    </label>
+
+    <label>
+      <span class="label-text">Your email <span class="required">*</span></span>
+      <input name="email" type="email" required maxlength="254" placeholder="e.g. priya@example.com" />
+      <span class="field-hint">We’ll reply to this address.</span>
+    </label>
+
+    <label>
+      <span class="label-text">Phone number</span>
+      <input name="phone" type="tel" maxlength="40" placeholder="e.g. +91 98765 43210" />
+      <span class="field-hint">Optional. Include country code if outside India.</span>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your enquiry</legend>
+
+    <label>
+      <span class="label-text">What are you interested in?</span>
+      <select name="service">
+        <option value="">Please select an option</option>
+        <option value="Language services">German language learning</option>
+        <option value="Job support">Career guidance & job support</option>
+        <option value="Other">European client projects / Other</option>
+      </select>
+    </label>
+
+    <label>
+      <span class="label-text">Your message <span class="required">*</span></span>
+      <textarea name="message" required maxlength="5000" placeholder="Tell us about your situation, your goals, and how we can help…"></textarea>
+      <span class="field-hint">The more detail you share, the better we can help.</span>
+    </label>
+  </fieldset>
+
+  <div class="honeypot" aria-hidden="true">
+    <label>
+      Leave this field empty
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <fieldset class="consent">
+    <label>
+      <input type="checkbox" name="privacy" required />
+      <span class="label-text">I agree that RAU Global may use my details to respond to this enquiry.</span>
+    </label>
+  </fieldset>
+
+  <button type="submit" class="submit-button">Send message</button>
+  <p id="form-status" role="status"></p>
+</form>
+
+<style>
+  form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 640px;
+  }
+
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  legend {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #081d35;
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+    border-left: 3px solid #e9c77b;
+  }
+
+  .label-text {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #081d35;
+    margin-bottom: 0.35rem;
+  }
+
+  .required {
+    color: #e9c77b;
+  }
+
+  .field-hint {
+    font-size: 0.8rem;
+    color: #627080;
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #c4d1db;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #a0b0bd;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #e9c77b;
+    box-shadow: 0 0 0 3px rgba(233, 199, 123, 0.2);
+  }
+
+  select {
+    cursor: pointer;
+  }
+
+  textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: #435466;
+  }
+
+  .consent input {
+    width: auto;
+    margin-top: 0.15rem;
+  }
+
+  .submit-button {
+    width: auto;
+    padding: 1rem 2rem;
+    background: #081d35;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    justify-self: start;
+    transition: background 0.2s;
+  }
+
+  .submit-button:hover {
+    background: #e9c77b;
+    color: #081d35;
+  }
+
+  .submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  #form-status {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-height: 1.2rem;
+  }
+
+  .honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const form = document.querySelector('#contact-form');
+  const status = document.querySelector('#form-status');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form || !status) return;
+
+    const button = form.querySelector('.submit-button');
+    if (button) button.disabled = true;
+
+    status.textContent = 'Sending…';
+    status.style.color = '#081d35';
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        body: new FormData(form),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Could not send your message.');
+      }
+
+      status.textContent = 'Thank you. Your message has been sent.';
+      status.style.color = '#1a7a4a';
+      form.reset();
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+      status.style.color = '#b3261e';
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>
