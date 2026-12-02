@@ -2,4 +2,172 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Contact RAU Global" description="Get in touch with RAU Global about German learning, Europe-focused careers, job support or European client projects."><PageHero eyebrow="Contact" title="Let’s start with your next step." intro="Book a 30-minute consultation or reach out to us directly." /><section class="section"><div class="shell contact-layout"><div class="contact-panel"><h2>Book a 30-minute call</h2><p class="contact-lead">Choose a time that works for you and we’ll discuss your Europe pathway.</p><a class="button" href="https://calendly.com/rahul02bhatt/30min" target="_blank" rel="noopener noreferrer">Book on Calendly <span aria-hidden="true">→</span></a></div><aside class="contact-note"><p class="eyebrow">Other ways to reach us</p><ul class="contact-list"><li><div><strong>Email</strong><a href="mailto:info@rauglobal.com">info@rauglobal.com</a></div></li><li><div><strong>WhatsApp</strong><a href="https://wa.me/919599200594" target="_blank" rel="noopener noreferrer">+91 9599200594</a></div></li><li><div><strong>Address</strong>Near Petrol Pump, Banbasa 262310, Distt Champawat, Uttarakhand</div></li></ul></aside></div></section></BaseLayout>
+
+<BaseLayout
+  title="Contact RAU Global"
+  description="Get in touch with RAU Global about German learning, career guidance, job support or German client projects."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s start with your next step."
+    intro="Book a 15-minute consultation or reach out to us directly."
+  />
+
+  <section class="section">
+    <div class="shell contact-layout">
+      <div class="contact-panel">
+        <h2>Book a 15-minute call</h2>
+
+        <p class="contact-lead">
+          Choose a time that works for you and we’ll discuss your next step.
+        </p>
+
+        <a
+          class="button"
+          href="https://calendly.com/rahul02bhatt/15-minute-meeting"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Book on Calendly <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <aside class="contact-note">
+        <p class="eyebrow">Other ways to reach us</p>
+
+        <ul class="contact-list">
+          <li>
+            <div>
+              <strong>General inquiries</strong>
+              <div class="contact-email">
+                Email: <a href="mailto:info@rauglobal.com">info@rauglobal.com</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div>
+              <strong>RAU Language Academy</strong>
+              <div class="contact-email">
+                Email: <a href="mailto:languages@rauglobal.com">languages@rauglobal.com</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div>
+              <strong>RAU Career Guidance</strong>
+              <div class="contact-email">
+                Email: <a href="mailto:careers@rauglobal.com">careers@rauglobal.com</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div>
+              <strong>RAU Job Support</strong>
+              <div class="contact-email">
+                Email: <a href="mailto:jobs@rauglobal.com">jobs@rauglobal.com</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div>
+              <strong>German Client Projects</strong>
+              <div class="contact-email">
+                Email: <a href="mailto:partners@rauglobal.com">partners@rauglobal.com</a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div>
+              <strong>WhatsApp</strong>
+              <div class="contact-email">
+                <a
+                  href="https://wa.me/919599200594"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  +91 9599200594
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div>
+              <strong>Address</strong>
+              <div class="contact-email">
+                Near Petrol Pump, Banbasa 262310, Distt Champawat, Uttarakhand
+              </div>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .contact-panel {
+    padding: 2.25rem;
+    height: auto;
+    min-height: 0;
+  }
+
+  .contact-panel h2 {
+    font-size: clamp(1.9rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    max-width: 20ch;
+  }
+
+  .contact-lead {
+    margin: 0 0 1.5rem;
+    line-height: 1.6;
+  }
+
+  .contact-list {
+    display: grid;
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .contact-list li {
+    line-height: 1.6;
+  }
+
+  .contact-email {
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-email a {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-panel {
+      padding: 1.5rem;
+    }
+
+    .contact-panel h2 {
+      font-size: 1.9rem;
+    }
+  }
+</style>
